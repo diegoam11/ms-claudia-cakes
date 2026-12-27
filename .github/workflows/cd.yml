@@ -126,6 +126,9 @@ jobs:
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
           MEDIA_PUBLIC_BASE_URL: ${{ secrets.MEDIA_PUBLIC_BASE_URL }}
           CORS_ALLOWED_ORIGINS: ${{ secrets.CORS_ALLOWED_ORIGINS }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_RECIPIENTS: ${{ secrets.EMAIL_RECIPIENTS }}
         run: |
           ssh -i ~/.ssh/deploy_key "$SSH_USER@$SSH_HOST" "mkdir -p /opt/ms-claudia-cakes"
           scp -i ~/.ssh/deploy_key compose.prod.yml "$SSH_USER@$SSH_HOST:/opt/ms-claudia-cakes/compose.prod.yml"
@@ -140,6 +143,9 @@ jobs:
             printf 'export DB_PASSWORD=%q\n' "$DB_PASSWORD"
             printf 'export MEDIA_PUBLIC_BASE_URL=%q\n' "$MEDIA_PUBLIC_BASE_URL"
             printf 'export CORS_ALLOWED_ORIGINS=%q\n' "$CORS_ALLOWED_ORIGINS"
+            printf 'export RESEND_API_KEY=%q\n' "$RESEND_API_KEY"
+            printf 'export EMAIL_FROM=%q\n' "$EMAIL_FROM"
+            printf 'export EMAIL_RECIPIENTS=%q\n' "$EMAIL_RECIPIENTS"
             cat << 'REMOTE_EOF'
           set -euo pipefail
           trap 'docker logout "$REGISTRY" >/dev/null 2>&1 || true' EXIT

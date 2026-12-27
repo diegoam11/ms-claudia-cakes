@@ -4,7 +4,7 @@ import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @ConfigurationProperties(prefix = "app")
-public record AppProperties(Media media, Cors cors) {
+public record AppProperties(Media media, Cors cors, Notifications notifications) {
 
     public record Media(String publicBaseUrl) {
         public String buildPublicUrl(String imageKey) {
@@ -21,4 +21,11 @@ public record AppProperties(Media media, Cors cors) {
     }
 
     public record Cors(List<String> allowedOrigins) {}
+
+    public record Notifications(Resend resend, RateLimit rateLimit) {
+
+        public record Resend(boolean enabled, String baseUrl, String apiKey, String from, List<String> recipients) {}
+
+        public record RateLimit(int maxRequests, long windowSeconds) {}
+    }
 }

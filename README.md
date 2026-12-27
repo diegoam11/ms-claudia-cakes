@@ -2,10 +2,11 @@
 
 Microservicio en **Java 17 + Spring Boot 3** para **Claudia Cakes**, desarrollado bajo los enfoques **API First** (OpenAPI 3) y **Database First** (PostgreSQL 16).
 
-## Fase 1 — Alcance actual
+## Endpoints públicos disponibles
 
 - `GET /api/v1/categories`: lista todas las categorías ordenadas alfabéticamente.
 - `GET /api/v1/cakes`: lista tortas paginadas (`page`, `size`), filtrables por `categoryIds` y ordenadas por `display_order ASC NULLS LAST`.
+- `POST /api/v1/notifications/whatsapp-clicks`: registra un clic en WhatsApp, dispara correo asíncrono vía Resend (`202 Accepted`) y aplica *rate limiting* por IP (`429 Too Many Requests`).
 - Perfiles de configuración: `application.yml` (estricto / *fail-fast*), `application-local.yml` (desarrollo local con `.env` y Swagger UI) y `application-prod.yml` (producción endurecida sin Swagger UI).
 
 ## Levantar en local
@@ -72,5 +73,8 @@ Para solo validar tests y formato (como en CI):
 | `DB_PASSWORD` | Contraseña del usuario PostgreSQL |
 | `MEDIA_PUBLIC_BASE_URL` | URL pública base de Cloudflare R2 (ej. `https://media.claudiacakes.site`) |
 | `CORS_ALLOWED_ORIGINS` | Orígenes permitidos separados por coma (ej. `https://www.claudiacakes.site`) |
+| `RESEND_API_KEY` | API key de Resend para envío de correos |
+| `EMAIL_FROM` | Remitente verificado en Resend (ej. `Claudia Cakes <notificaciones@claudiacakes.site>`) |
+| `EMAIL_RECIPIENTS` | Correos destinatarios separados por coma |
 
 > **Database First en producción:** PostgreSQL se aprovisiona de forma independiente en la red `claudia-cakes-net` con `db/01_schema.sql` aplicado antes del primer despliegue del microservicio (nunca ejecutar `db/02_seed_dev.sql` en producción).

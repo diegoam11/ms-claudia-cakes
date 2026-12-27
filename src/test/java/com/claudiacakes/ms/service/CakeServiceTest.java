@@ -37,7 +37,8 @@ class CakeServiceTest {
     void setUp() {
         AppProperties properties = new AppProperties(
                 new AppProperties.Media("https://media.claudiacakes.site"),
-                new AppProperties.Cors(List.of("http://localhost:3000")));
+                new AppProperties.Cors(List.of("http://localhost:3000")),
+                null);
         CakeMapper cakeMapper = new CakeMapper(new CategoryMapper(), properties);
         cakeService = new CakeService(cakeRepository, cakeMapper);
     }
