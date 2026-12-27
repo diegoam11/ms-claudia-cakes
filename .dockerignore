@@ -1,0 +1,26 @@
+# Git & GitHub
+.git
+.gitignore
+.gitattributes
+.github
+
+# Build output
+target/
+
+# Local environment & secrets
+.env
+.env.*
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Non-runtime files
+db/
+compose.yml
+compose.prod.yml
+Dockerfile
+README.md
+*.log
