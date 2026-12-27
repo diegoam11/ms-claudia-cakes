@@ -50,3 +50,27 @@ Para solo validar tests y formato (como en CI):
 ```bash
 ./mvnw verify
 ```
+
+## CI/CD y despliegue (GitHub Actions + Docker)
+
+- **CI (`.github/workflows/ci.yml`):** se ejecuta en cada Pull Request hacia `main` corriendo `./mvnw verify` (generación OpenAPI, compilación, tests y `spotless:check`).
+- **CD (`.github/workflows/cd.yml`):** al hacer merge a `main`:
+  1. Ejecuta `./mvnw verify`.
+  2. Construye la imagen Docker multi-stage (`Dockerfile`) y la publica en **GitHub Container Registry (`ghcr.io`)**.
+  3. Despliega por SSH en el servidor de producción usando `compose.prod.yml` en `/opt/ms-claudia-cakes` (límite `512 MB` para el microservicio, conectado a la red externa `claudia-cakes-net` donde vive PostgreSQL de forma independiente).
+
+### Secrets requeridos en GitHub (Environment: `production`)
+
+| Secret | Descripción |
+| :--- | :--- |
+| `SSH_HOST` | IP o hostname del servidor de producción |
+| `SSH_USER` | Usuario SSH con permisos para ejecutar Docker |
+| `SSH_PRIVATE_KEY` | Llave privada SSH en formato PEM para conectarse al servidor |
+| `DB_HOST` | Hostname del contenedor o servidor PostgreSQL (ej. `claudia-cakes-postgres`) |
+| `DB_NAME` | Nombre de la base de datos PostgreSQL en producción |
+| `DB_USERNAME` | Usuario de aplicación PostgreSQL (permisos DML) |
+| `DB_PASSWORD` | Contraseña del usuario PostgreSQL |
+| `MEDIA_PUBLIC_BASE_URL` | URL pública base de Cloudflare R2 (ej. `https://media.claudiacakes.site`) |
+| `CORS_ALLOWED_ORIGINS` | Orígenes permitidos separados por coma (ej. `https://www.claudiacakes.site`) |
+
+> **Database First en producción:** PostgreSQL se aprovisiona de forma independiente en la red `claudia-cakes-net` con `db/01_schema.sql` aplicado antes del primer despliegue del microservicio (nunca ejecutar `db/02_seed_dev.sql` en producción).
