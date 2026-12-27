@@ -4,7 +4,7 @@ info:
   version: 1.0.0
   description: >
     OpenAPI (API First) contract for the ms-claudia-cakes microservice.
-    Phase 1: public catalog endpoints (categories and cakes).
+    Public catalog and notification endpoints.
 
 servers:
   - url: http://localhost:8080
@@ -15,6 +15,8 @@ tags:
     description: Public categories catalog
   - name: Cakes
     description: Public cakes and cupcakes catalog
+  - name: Notifications
+    description: Public event notifications
 
 paths:
   /api/v1/categories:
@@ -89,6 +91,41 @@ paths:
                 $ref: '#/components/schemas/CakePageResponse'
         '400':
           description: Invalid query parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/notifications/whatsapp-clicks:
+    post:
+      tags:
+        - Notifications
+      summary: Register a WhatsApp click notification
+      description: >
+        Accepts a WhatsApp button click event from the storefront and dispatches an
+        asynchronous email notification. Protected by per-IP rate limiting.
+      operationId: createWhatsappClickNotification
+      responses:
+        '202':
+          description: Notification accepted for asynchronous processing
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationAcceptedResponse'
+        '429':
+          description: Rate limit exceeded for this client IP
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying
+              schema:
+                type: integer
+                format: int64
           content:
             application/json:
               schema:
@@ -192,6 +229,22 @@ components:
         hasPrevious:
           type: boolean
           example: false
+
+    NotificationAcceptedResponse:
+      type: object
+      required:
+        - status
+        - acceptedAt
+      properties:
+        status:
+          type: string
+          enum:
+            - ACCEPTED
+          example: ACCEPTED
+        acceptedAt:
+          type: string
+          format: date-time
+          example: '2026-05-10T15:30:00Z'
 
     ErrorResponse:
       type: object

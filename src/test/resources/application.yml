@@ -10,3 +10,13 @@ app:
     public-base-url: https://media.claudiacakes.site
   cors:
     allowed-origins: http://localhost:3000
+  notifications:
+    resend:
+      enabled: false
+      base-url: https://api.resend.com
+      api-key: re_test_key
+      from: Claudia Cakes <notifications@example.com>
+      recipients: owner@example.com
+    rate-limit:
+      max-requests: 3
+      window-seconds: 60

@@ -13,6 +13,9 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:?Required variable DB_PASSWORD is missing}
       MEDIA_PUBLIC_BASE_URL: ${MEDIA_PUBLIC_BASE_URL:?Required variable MEDIA_PUBLIC_BASE_URL is missing}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:?Required variable CORS_ALLOWED_ORIGINS is missing}
+      RESEND_API_KEY: ${RESEND_API_KEY:?Required variable RESEND_API_KEY is missing}
+      EMAIL_FROM: ${EMAIL_FROM:?Required variable EMAIL_FROM is missing}
+      EMAIL_RECIPIENTS: ${EMAIL_RECIPIENTS:?Required variable EMAIL_RECIPIENTS is missing}
       JAVA_OPTS: ${JAVA_OPTS:--Xms128m -Xmx384m -XX:+UseSerialGC}
     ports:
       # Bound to localhost only (Nginx reverse proxy handles public HTTPS traffic)
