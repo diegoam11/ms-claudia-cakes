@@ -1,0 +1,52 @@
+# ms-claudia-cakes
+
+Microservicio en **Java 17 + Spring Boot 3** para **Claudia Cakes**, desarrollado bajo los enfoques **API First** (OpenAPI 3) y **Database First** (PostgreSQL 16).
+
+## Fase 1 — Alcance actual
+
+- `GET /api/v1/categories`: lista todas las categorías ordenadas alfabéticamente.
+- `GET /api/v1/cakes`: lista tortas paginadas (`page`, `size`), filtrables por `categoryIds` y ordenadas por `display_order ASC NULLS LAST`.
+- Perfiles de configuración: `application.yml` (estricto / *fail-fast*), `application-local.yml` (desarrollo local con `.env` y Swagger UI) y `application-prod.yml` (producción endurecida sin Swagger UI).
+
+## Levantar en local
+
+### 1. Crear archivo `.env` local
+
+```bash
+cp .env.example .env
+```
+
+### 2. Base de datos PostgreSQL (Database First)
+
+Con Docker Desktop encendido:
+
+```bash
+docker compose up -d
+```
+
+Al crearse el contenedor por primera vez (`compose.yml`), PostgreSQL ejecuta automáticamente `db/01_schema.sql` y `db/02_seed_dev.sql`. Spring Boot está configurado con `ddl-auto: validate` (no ejecuta DDL).
+
+### 3. Ejecutar el microservicio con Java 17 y perfil `local`
+
+```bash
+export JAVA_HOME=/Users/dalvarezmore/Library/Java/JavaVirtualMachines/ms-17.0.20.1/Contents/Home
+./mvnw spring-boot:run -Dspring-boot.run.profiles=local
+```
+
+### 4. Probar
+
+- Swagger UI: http://localhost:8080/swagger-ui.html
+- Categorías: `curl http://localhost:8080/api/v1/categories`
+- Tortas: `curl "http://localhost:8080/api/v1/cakes?page=0&size=9"`
+
+### 5. Formatear código y verificar (antes de hacer commit / PR)
+
+```bash
+./mvnw spotless:apply verify
+```
+
+Para solo validar tests y formato (como en CI):
+
+```bash
+./mvnw verify
+```
